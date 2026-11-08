@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stored | Professional Store Suite</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-theme="light"><div class="bg-orb orb-one"></div><div class="bg-orb orb-two"></div><div class="bg-leaf leaf-one">🍃</div><div class="bg-leaf leaf-two">🥬</div><div class="clip-art clip-carrot">🥕</div><div class="clip-art clip-cart">🛒</div><div class="clip-art clip-tomato">🍅</div><div class="clip-art clip-broccoli">🥦</div><div class="food-cursor" id="foodCursor">🛒</div><div class="cursor-dot" id="cursorDot"></div>
+<section id="loginScreen" class="landing">
+  <nav class="public-nav">
+    <div class="brand logo-brand"><span class="logo-icon"><i>🛒</i><em>🥬</em></span><b>Stored</b></div>
+    <div class="nav-links"><a href="#features">Products</a><a href="#productShowcase">Fresh Range</a><a href="#security">Security</a><a href="#connect">Live Connect</a></div>
+    <button class="theme-icon" onclick="toggleTheme()" title="Change theme"><span class="themeSymbol">🌙</span></button><button onclick="scrollToLogin()">Sign in</button>
+  </nav>
+
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <p class="eyebrow">All-in-one retail workspace</p>
+      <h1>Your store operations, stock flow, and orders in one professional suite.</h1>
+      <p class="lead">Stored helps retail teams manage products, suppliers, stock levels, and customer orders using a secure web dashboard .</p>
+      <div class="hero-actions"><button onclick="scrollToLogin()">Access dashboard</button><button class="secondary" onclick="demoApiStatus()">Check service</button></div>
+      <div class="trust-row"><span>Inventory</span><span>Supplier network</span><span>Order desk</span><span>Smart Sync</span></div>
+    </div>
+    <div class="hero-board">
+      <div class="suite-card red"><b>Catalogue</b><span>Products, pricing and stock</span></div>
+      <div class="suite-card blue"><b>Partners</b><span>Supplier contact center</span></div>
+      <div class="suite-card yellow"><b>Orders</b><span>Sales and fulfilment</span></div>
+      <div class="suite-card green"><b>Insights</b><span>Live business metrics</span></div>
+    </div>
+  </div>
+
+  <div id="features" class="feature-strip">
+    <article><h3>Stock intelligence</h3><p>Low-stock alerts and inventory value tracking.</p></article>
+    <article><h3>Connected suppliers</h3><p>Products stay linked to trusted supplier records.</p></article>
+    <article><h3>Fast order flow</h3><p>Create orders and automatically update stock.</p></article>
+  </div>
+
+  <section id="productShowcase" class="product-showcase reveal">
+    <div class="showcase-head">
+      <p class="eyebrow">Fresh store collection</p>
+      <h2>Vegetables, snacks and daily essentials displayed with a premium retail feel.</h2>
+      <p>Scroll down to see product cards animate smoothly like a modern grocery and mini mart website.</p>
+    </div>
+    <div class="photo-grid">
+      <article class="photo-card reveal" style="--img:url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80')"><span>Fresh Vegetables</span><b>Greens & organic produce</b></article>
+      <article class="photo-card reveal" style="--img:url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=900&q=80')"><span>Premium Grocery</span><b>Daily kitchen essentials</b></article>
+      <article class="photo-card reveal" style="--img:url('https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=900&q=80')"><span>Snacks Corner</span><b>Fast moving snack products</b></article>
+      <article class="photo-card reveal" style="--img:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80')"><span>Retail Shelves</span><b>Organized stock display</b></article>
+    </div>
+  </section>
+
+
+  <div id="security" class="login-panel reveal">
+    <div class="login-copy"><h2>Secure staff access</h2><p>Sign in to open the management console. Staff sessions use token based route protection.</p><div id="serviceMsg" class="mini-status">Service ready</div></div>
+    <div id="loginBox" class="login-card">
+      <h2>Sign in</h2>
+      <div id="authMsg" class="notice hidden"></div>
+      <input id="email" value="admin@stored.lk" placeholder="Email address">
+      <input id="password" value="admin123" type="password" placeholder="Password">
+      <button onclick="login()">Sign In</button>
+      <button class="ghost" onclick="quickRegister()">Create Staff Account</button>
+    </div>
+  </div>
+</section>
+
+<section id="appScreen" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand dash logo-brand"><span class="logo-icon"><i>🛒</i><em>🥬</em></span><b>Stored</b></div>
+    <p class="side-title">Workspace</p>
+    <div class="side-pulse-card"><span></span><div><b>Store Flow</b><small>Live stock sync active</small></div></div>
+    <button class="nav active" onclick="showPage('dashboard', this)">Overview</button>
+    <button class="nav" onclick="showPage('products', this)">Products</button>
+    <button class="nav" onclick="showPage('suppliers', this)">Suppliers</button>
+    <button class="nav" onclick="showPage('orders', this)">Orders</button>
+    <button class="nav" onclick="showPage('staff', this)">Staff Desk</button>
+    <button class="nav" onclick="showPage('api', this)">Live Connect</button>
+    <div class="side-tools"><button class="lock-btn" id="lockBtn" onclick="toggleSidebarLock()" title="Lock sidebar">🔒</button><button class="theme-icon side-theme" onclick="toggleTheme()" title="Change theme"><span class="themeSymbol">🌙</span></button></div><button class="logout" onclick="logout()">Logout</button>
+  </aside>
+  <main class="content">
+    <header class="topbar">
+      <div><p id="greeting">Store Workspace</p><h1 id="pageTitle">Overview</h1></div>
+      <div class="top-actions"><button class="theme-icon" onclick="toggleTheme()" title="Change theme"><span class="themeSymbol">🌙</span></button><button class="secondary" onclick="refreshAll()">Refresh</button><button onclick="openOrderForm()">New Order</button></div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="dashboard" class="page">
+      <div class="dashboard-hero">
+        <div><p class="eyebrow">Live store overview</p><h2>Run daily retail work from a clean control center.</h2><p>Track product availability, supplier coverage, sales flow, and order status without exposing technical details to customers.</p></div>
+        <div class="hero-number"><span>Total sales</span><b id="statSalesHero">Rs. 0.00</b></div>
+      </div>
+      <div class="side-tree reveal"><div class="tree-trunk"></div><span class="leaf l1">🍃</span><span class="leaf l2">🥬</span><span class="leaf l3">🌿</span><div><p class="eyebrow">Eco store flow</p><h3>Stock grows cleanly from shelf to sale.</h3><p>Animated retail tree gives the dashboard a fresh grocery identity.</p></div></div>
+      <div class="cards">
+        <div class="metric"><span>Products</span><strong id="statProducts">0</strong><em>active items</em></div>
+        <div class="metric"><span>Suppliers</span><strong id="statSuppliers">0</strong><em>connected partners</em></div>
+        <div class="metric"><span>Orders</span><strong id="statOrders">0</strong><em>sales records</em></div>
+        <div class="metric"><span>Staff</span><strong id="statStaff">0</strong><em>active accounts</em></div>
+        <div class="metric alert"><span>Low Stock</span><strong id="statLow">0</strong><em>needs attention</em></div>
+      </div>
+      <div class="grid-two">
+        <div class="panel"><h3>Inventory Value</h3><div class="big-money" id="statInventory">Rs. 0.00</div><p>Current value of available stock across the store.</p></div>
+        <div class="panel"><h3>Operations Snapshot</h3><div id="snapshot" class="snapshot"></div></div>
+      </div>
+      <div class="smart-panel reveal">
+        <div><p class="eyebrow">Smart Reorder Assistant</p><h3>Auto generated stock recommendations</h3><p>Low stock products are converted into simple purchase suggestions through the store service.</p></div>
+        <button onclick="loadSmartReorder()">Generate Suggestions</button>
+        <div id="reorderList" class="reorder-list"></div>
+      </div>
+      <div class="freshness-panel reveal">
+        <div><p class="eyebrow">Freshness Planner</p><h3>Daily shelf rotation guide</h3><p>Generate a simple store-friendly freshness plan for vegetables, snacks and grocery stock.</p></div>
+        <button onclick="loadFreshnessPlan()">Create Plan</button>
+        <div id="freshnessList" class="freshness-list"></div>
+      </div>
+      <div class="dashboard-products reveal">
+        <div class="dash-photo veg"><span>Vegetables</span><b>Fresh produce ready for shelves</b></div>
+        <div class="dash-photo snack"><span>Snacks</span><b>Fast moving items and impulse sales</b></div>
+        <div class="dash-photo grocery"><span>Grocery</span><b>Daily essentials with clean stock flow</b></div>
+      </div>
+
+    </section>
+
+    <section id="products" class="page hidden">
+      <div class="section-head"><div><h2>Product Catalogue</h2><p>Manage store items, prices, categories, reorder level and supplier links.</p></div><button onclick="openProductForm()">Add Product</button></div>
+      <div class="search-line"><input id="productSearch" oninput="renderProducts()" placeholder="Search products, SKU or category"></div>
+      <div class="table-card"><table><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Supplier</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div>
+    </section>
+
+    <section id="suppliers" class="page hidden">
+      <div class="section-head"><div><h2>Supplier Network</h2><p>Maintain reliable partners, contact details and purchasing status.</p></div><button onclick="openSupplierForm()">Add Supplier</button></div>
+      <div class="table-card"><table><thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="supplierRows"></tbody></table></div>
+    </section>
+
+    <section id="orders" class="page hidden">
+      <div class="section-head"><div><h2>Order Desk</h2><p>Create customer orders and automatically reduce stock.</p></div><button onclick="openOrderForm()">New Order</button></div>
+      <div class="table-card"><table><thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Status</th><th>Total</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+    </section>
+
+
+    <section id="staff" class="page hidden">
+      <div class="section-head"><div><h2>Staff & Cashier Desk</h2><p>Create staff accounts with name, ID and cashier-focused daily operation tools.</p></div><button onclick="openStaffForm()">Add Staff</button></div>
+      <div class="cashier-hero reveal">
+        <div><p class="eyebrow">Cashier workspace</p><h3>Fast billing support, team status and shelf reminders.</h3><p>Designed for counter staff without showing technical API wording to users.</p></div>
+        <button onclick="loadCashierFocus()">Generate Cashier Focus</button>
+        <div id="cashierFocus" class="cashier-focus"></div>
+      </div>
+      <div class="table-card"><table><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Phone</th><th>Shift</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+    </section>
+
+    <section id="api" class="page hidden">
+      <div class="connect-hero">
+        <div>
+          <p class="eyebrow">Live Connect</p>
+          <h2>Store data flows in real time.</h2>
+          <p>Products, suppliers, orders and business insights are synced through a protected connection behind the dashboard, presented here in a clean business-friendly interface.</p>
+        </div>
+        <div class="connect-actions"><button onclick="runApiCheck()">Refresh Live Feed</button><button class="secondary" onclick="loadSmartReorder()">Smart Reorder</button><button class="secondary" onclick="loadFreshnessPlan()">Freshness Plan</button></div>
+      </div>
+      <div class="connect-grid">
+        <div class="feed-card products-feed"><span>Catalogue Feed</span><strong id="feedProducts">0</strong><em>items synced</em></div>
+        <div class="feed-card suppliers-feed"><span>Partner Feed</span><strong id="feedSuppliers">0</strong><em>suppliers synced</em></div>
+        <div class="feed-card orders-feed"><span>Order Feed</span><strong id="feedOrders">0</strong><em>orders synced</em></div>
+        <div class="feed-card insights-feed"><span>Insight Feed</span><strong id="feedStatus">Ready</strong><em>connection status</em></div>
+      </div>
+      <div class="panel live-panel">
+        <div class="live-panel-head"><h3>Real-time Store Feed</h3><span class="pulse-badge"><i></i> Online</span></div>
+        <div id="apiResult" class="live-stream">Click refresh to load the latest store flow.</div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="x" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
